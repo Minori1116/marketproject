@@ -1,0 +1,137 @@
+{% load static %}
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author"
+          content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.84.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+    </style>    
+  </head>
+  
+  <body>
+    <!-- ページのヘッダー-->
+    <header>
+      <!-- ナビゲーションバーのヘッダー-->
+      <div class="collapse bg-dark" id="navbarHeader">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-8 col-md-7 py-4">
+              <!-- ヘッダーのタイトルと本文-->
+              <h4 class="text-white">掘り出し物を見つけよう！</h4>
+              <p class="text-muted">
+                  誰でも参加できるリサイクルマーケットアプリです。<br>
+                  使わなくなったアイテムを出品したり、気になる商品をチェックしたり。<br>
+                  出品はカンタン、写真とカテゴリを選ぶだけ！<br>
+                  あなたの「いらない」が、誰かの「欲しい」になるかも。
+              </p>
+            </div>
+            <div class="col-sm-4 offset-md-1 py-4">
+              <h4 class="text-white">Contact</h4>
+              <ul class="list-unstyled">
+                <!-- ナビゲーションメニュー-->
+                {% if user.is_authenticated %}
+                <!-- ログイン中のメニュー-->
+                <li><a href="{% url 'market:mypage' %}"
+                       class="text-white">マイページ</a></li>
+                <li>
+                  <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link text-white p-0 m-0">ログアウト</button>
+                  </form>
+                </li>
+
+                <li><a href="{% url 'password_reset' %}"
+                       class="text-white">パスワードのリセット</a></li>
+                <li><a href="mailto:kmm2559367@stu.o-hara.ac.jp"
+                       class="text-white">お問い合わせ</a></li>
+                {% else %}
+                <!-- ログイン状態ではない場合のメニュー-->
+                <li><a href="{% url 'accounts:signup' %}"
+                       class="text-white">サインアップ</a></li>
+                <li><a href="{% url 'accounts:login' %}"
+                       class="text-white">ログイン</a></li>
+                <li><a href="mailto:kmm2559367@stu.o-hara.ac.jp"
+                       class="text-white">お問い合わせ</a></li>
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ナビゲーションバー-->
+      <div class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+          <!-- トップページへのリンク-->
+          <a href="{% url 'market:index' %}"
+             class="navbar-brand d-flex align-items-center">
+            <img src="{% static 'img/recycling_logo.png' %}" 
+            alt="リサイクルマーク" 
+            width="24" 
+            height="24" 
+            class="me-2">
+            <!-- リンクテキスト-->
+            <strong>リサイクルマーケット</strong>
+          </a>
+          <!-- トグルボタン-->
+          <button class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarHeader"
+                  aria-controls="navbarHeader"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- メインコンテンツ-->
+    <main>
+      <!-- <main>タグの要素をすべて削除して以下に書き換え-->
+      <!-- メインコンテンツの本体部分は各ページのテンプレートで埋め込む-->
+      {% block contents %}{% endblock %}
+    </main>
+    
+    <!-- フッター -->
+    <footer class="text-muted py-5">
+      <div class="container">
+        <p class="float-end mb-1">
+          <a href="#">Back to top</a>
+        </p>
+        <p class="mb-1">
+          Market Place is &copy; Bootstrap, but please enjoy shopping!</p>
+      </div>
+    </footer>
+    
+    <!-- BootstrapからJavaScriptを読み込むコードをコピーして貼り付け-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"></script>      
+  </body>
+</html>

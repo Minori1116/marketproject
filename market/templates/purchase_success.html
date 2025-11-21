@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}購入完了{% endblock %}
+
+    {% block contents %}
+    <br><br>
+    <div class="container">
+    <div class="row">
+        <div class="col offset-2">
+        <h4>商品のご購入が完了しました!</h4>  
+        <p>ご利用ありがとうございました。引き続き、他の商品をご覧ください。</p>
+        <a href="{% url 'market:index' %}" class="btn btn-primary my-2">トップページに戻る</a>
+        </div>
+    </div>
+    </div>
+    {% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}商品出品{% endblock %} {% block contents %}
+      <br>
+      <div class="container">
+        <div class="row">
+          <div class="col offset-2">
+            <h2>商品を出品する</h2>
+            <form method="POST"
+                  enctype="multipart/form-data">
+              {% csrf_token %}
+              <table>
+                <tr>
+                  <th>カテゴリ</th>
+                  <td>{{ form.category }}</td>
+                </tr>
+                <tr>
+                  <th>商品名</th> <td>{{ form.name }}</td> </tr>
+                <tr>
+                  <th>価格</th> <td>{{ form.price }}</td>
+                </tr>
+                <tr>
+                  <th>在庫数</th> <td>{{ form.stock }}</td>
+                </tr>
+                <tr>
+                  <th>商品説明</th> <td>{{ form.description }}</td> </tr>
+                <tr>
+                  <th>メイン画像</th> <td>{{ form.image1 }}</td>
+                </tr>
+                <tr>
+                  <th>サブ画像</th> <td>{{ form.image2 }}</td>
+                </tr>
+              </table>
+              <hr>
+              <button type="submit">出品する</button> </form>        
+          </div>
+        </div>
+      </div>
+      {% endblock %}

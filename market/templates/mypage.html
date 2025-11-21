@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}My Items{% endblock %} {% block contents %}
+      {% if user.is_authenticated %}
+        <br>
+        <div style="text-align:center">
+          <h4>{{user.username}}さんの出品商品一覧</h4> {% if object_list.count == 0 %}
+            <p>{{user.username}}さんの出品商品はありません</p> {% else %}
+            <p>出品商品<strong>{{object_list.count}}</strong>件</p> {% endif %}
+          <a href="{% url 'market:item_create' %}">出品する</a> </div>
+        <hr>
+      {% endif %}
+      
+      {% include "item_list.html" %} 
+      {% include "pagination.html" %}
+
+      {% endblock %}
